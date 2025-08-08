@@ -1,0 +1,113 @@
+@page {
+    size: A4;
+    margin: 20mm;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.wrapper {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.invoice-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 80px;
+}
+
+/* Header with invoice date & number side by side */
+.header-table {
+    width: 100%;
+    margin-bottom: 60px;
+    border-collapse: collapse;
+}
+
+.header-table td {
+    vertical-align: top;
+}
+
+.info-lines {
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.info-lines div {
+    margin-bottom: 5px;
+}
+
+.section-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.service-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.service-table th,
+.service-table td {
+    border: 1px solid #000;
+    padding: 8px;
+    vertical-align: top;
+}
+
+.total {
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.payment-details-table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+}
+
+.invoice-to {
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.payment-details {
+    margin-top: 50px;
+}
+
+.payment-details-optional {
+    margin-top: 10px;
+    font-size: 11px; 
+    color: #777
+}
+
+.payment-details-table td {
+    padding: 4px 0;
+}
+
+.download-btn {
+    margin-top: 20px;
+}
+
+.invoice-content-height {
+    height: 100px;
+}
+
+.invoice-amount-height {
+    height: 40px;
+}
+
+/* Hide the download button during print/PDF generation */
+@media print {
+    .download-btn {
+        display: none;
+    }
+}

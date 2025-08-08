@@ -1,0 +1,127 @@
+{
+    "current_receiving_bank": "bank_1",
+    "name": "Your Account Name",
+    "address": "Your Current Address",
+    "phone": "Your Phone Number",
+    "email_work": "Your Work Email",
+    "email_personal": "Your Personal Email",
+    "serviceName": "Your Service Name Example: Consulting Service",
+    "monthlyFee": 0.0,
+    "currency": "gbp",
+    "invoiceTo": {
+        "companyName": "Your Company Name",
+        "addressLine1": "Address Line 1",
+        "addressLine2": "Address Line 2",
+        "addressLine3": "Address Line 3",
+        "country": "Country Name",
+        "email": "Email Address"
+    },
+    "monthName": {
+        "01": "January",
+        "02": "February",
+        "03": "March",
+        "04": "April",
+        "05": "May",
+        "06": "June",
+        "07": "July",
+        "08": "August",
+        "09": "September",
+        "10": "October",
+        "11": "November",
+        "12": "December"
+    },
+    "banks": {
+        "bank_1": {
+            "details": {
+                "accountHolder": {
+                    "label": "Account Holder",
+                    "data": "Your Account Name"
+                },
+                "accountNumber": {
+                    "label": "Account Number",
+                    "data": "Your Account Number"
+                },
+                "bankName": {
+                    "label": "Bank Name",
+                    "data": "Your Bank Name"
+                },
+                "branchName": {
+                    "label": "Branch Name",
+                    "data": "Your Branch Name"
+                },
+                "swiftCode": {
+                    "label": "Swift Code",
+                    "data": "Your Swift Code"
+                },
+                "sortCode": {
+                    "label": "Sort Code",
+                    "data": ""
+                },
+                "bicSwift": {
+                    "label": "BIC/SWIFT",
+                    "data": ""
+                },
+                "transferType": {
+                    "label": "Transfer Type",
+                    "data": ""
+                },
+                "ibanNumber": {
+                    "label": "IBAN Number",
+                    "data": ""
+                },
+                "bankAddress": {
+                    "label": "Bank Address",
+                    "data": ""
+                }
+            },
+            "guidelineTitle": "Transfer Guideline:",
+            "guideline": "- Account can be used to receive local bank transfers within the UK in GBP via the BACS or Faster Payments Service network.<br />- Payments from personal bank accounts will be declined. <br />- International bank transfers are not supported.<br /><br />"
+        },
+        "bank_2": {
+            "details": {
+                "accountHolder": {
+                    "label": "Account Holder",
+                    "data": "Your Account Name"
+                },
+                "accountNumber": {
+                    "label": "Account Number",
+                    "data": "Your Account Number"
+                },
+                "bankName": {
+                    "label": "Bank Name",
+                    "data": "Your Bank Name"
+                },
+                "branchName": {
+                    "label": "Branch Name",
+                    "data": "Your Branch Name"
+                },
+                "swiftCode": {
+                    "label": "Swift Code",
+                    "data": "Your Swift Code"
+                },
+                "sortCode": {
+                    "label": "Sort Code",
+                    "data": ""
+                },
+                "bicSwift": {
+                    "label": "BIC/SWIFT",
+                    "data": ""
+                },
+                "transferType": {
+                    "label": "Transfer Type",
+                    "data": ""
+                },
+                "ibanNumber": {
+                    "label": "IBAN Number",
+                    "data": ""
+                },
+                "bankAddress": {
+                    "label": "Bank Address",
+                    "data": ""
+                }
+            },
+            "guidelineTitle": "Transfer Guideline:",
+            "guideline": "- Account can be used to receive local bank transfers within the UK in GBP via the BACS or Faster Payments Service network.<br />- Payments from personal bank accounts will be declined. <br />- International bank transfers are not supported.<br /><br />"
+        }
+    }
+}

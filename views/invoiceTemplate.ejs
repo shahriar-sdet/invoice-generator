@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <title>Invoice</title>
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+    <body>
+        <div class="wrapper">
+            <!-- Title -->
+            <div class="invoice-title">Invoice</div>
+
+            <!-- Invoice Date & Number -->
+            <table class="header-table">
+                <tr>
+                    <td>Invoice Date: <%= date %></td>
+                    <td style="text-align: right">
+                        Invoice Number: <%= invoiceNumber %>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- Sender Info -->
+            <div class="info-lines">
+                <table>
+                    <tr>
+                        <td><strong>Name</strong></td>
+                        <td><strong>: <%= config.name %></strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Address</strong></td>
+                        <td>: <%= config.address %></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Phone</strong></td>
+                        <td>: <%= config.phone %></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Email</strong></td>
+                        <td>: <%= config.email_work %> (work)</td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td>: <%= config.email_personal %> (personal)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Invoice to -->
+            <div class="invoice-to">
+                <div class="section-title">Invoice to:</div>
+                <div class="info-lines">
+                    <strong><%= config.invoiceTo.companyName %></strong>
+                    <div><%= config.invoiceTo.addressLine1 %></div>
+                    <div><%= config.invoiceTo.addressLine2 %></div>
+                    <div><%= config.invoiceTo.addressLine3 %></div>
+                    <div><%= config.invoiceTo.country %></div>
+                    <div>Email: <%= config.invoiceTo.email %></div>
+                </div>
+            </div>
+
+            <!-- Service Table -->
+            <table class="service-table">
+                <tr>
+                    <th>Service Month</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td
+                        class="invoice-content-height"
+                        style="text-align: center; vertical-align: middle"
+                    >
+                        <%= itemName %>
+                    </td>
+                    <td
+                        class="invoice-content-height"
+                        style="text-align: center; vertical-align: middle"
+                    >
+                        <%= config.serviceName %>, <%= itemName %>
+                    </td>
+                </tr>
+                <tr>
+                    <!-- Total -->
+                    <td
+                        class="total"
+                        colspan="2"
+                        align="right"
+                        class="invoice-amount-height"
+                    >
+                        Total: <%= currencySymbol %><%= config.monthlyFee %>
+                    </td>
+                </tr>
+            </table>
+
+            <% const currentBank = config.banks[config.current_receiving_bank];
+            %>
+
+            <!-- Payment Details -->
+            <div class="payment-details">
+                <div class="section-title">Payment Details:</div>
+                <div class="info-lines">
+                    <% mandatoryDetails.forEach(bank => { %>
+                    <table>
+                        <tr>
+                            <td><strong><%= bank.label %></strong></td>
+                            <td>: <%= bank.data %></td>
+                        </tr>
+                    </table>
+                    <% }); %>
+                </div>
+            </div>
+
+            <% if (optionalDetails.length > 0) { %>
+            <div class="payment-details-optional">
+                <div class="section-title">Optional Details:</div>
+                <div class="info-lines">
+                    <% optionalDetails.forEach(bank => { %>
+                    <table>
+                        <tr>
+                            <td><strong><%= bank.label %></strong></td>
+                            <td>: <%= bank.data %></td>
+                        </tr>
+                    </table>
+                    <% }); %>
+                </div>
+            </div>
+            <% } %> <% if (currentBank.guideline) { %>
+            <p style="font-size: 11px; color: #777">
+                <strong><%- currentBank.guidelineTitle %></strong><br />
+                <%- currentBank.guideline %>
+            </p>
+            <% } %>
+
+            <!-- PDF Button -->
+            <div class="download-btn">
+                <button onclick="window.location.href='/pdf'">
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </body>
+</html>

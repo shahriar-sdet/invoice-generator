@@ -1,0 +1,23 @@
+services:
+    app:
+        build: .
+        container_name: invoice-generator
+        ports:
+            - "30005:30005"
+        env_file:
+            - .env
+        environment:
+            - NODE_ENV=production
+        volumes:
+            - ./public/generatedInvoices:/usr/src/app/public/generatedInvoices
+            - ./config.json:/usr/src/app/config.json:ro
+        restart: unless-stopped
+        healthcheck:
+            test: ["CMD", "wget", "-q", "--spider", "http://localhost:30005/"]
+            interval: 30s
+            timeout: 10s
+            retries: 3
+            start_period: 10s
+networks:
+    default:
+        driver: bridge
